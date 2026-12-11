@@ -157,7 +157,9 @@ export default async function handler(req, res) {
 
     const backendBasePath = backendUrl.pathname.replace(/\/+$/, "");
     requestHeaders.host = backendUrl.host;
-    requestHeaders.origin = backendUrl.origin;
+    // 서버 간 요청이므로 Origin/Referer를 보내지 않아 백엔드 CORS 검사를 피함
+    delete requestHeaders.origin;
+    delete requestHeaders.referer;
     requestHeaders["bypass-tunnel-reminder"] = "true";
     requestHeaders["accept-encoding"] = "identity";
 

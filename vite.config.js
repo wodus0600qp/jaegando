@@ -18,7 +18,8 @@ export default defineConfig(({ mode }) => {
           rewrite: (path) => path.replace(/^\/api/, ''),
           configure: (proxy) => {
             proxy.on('proxyReq', (proxyReq) => {
-              proxyReq.setHeader('Origin', new URL(env.VITE_API_BASE_URL).origin)
+              proxyReq.removeHeader('Origin')
+              proxyReq.removeHeader('Referer')
             })
           },
         },
